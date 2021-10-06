@@ -72,8 +72,11 @@ else
         echo "[INFO] Setting up default VNC password (metapassword)"
         AUTH_PASS=metapass
     fi            
-    /usr/local/bin/kasmvncpasswd -f <<< $AUTH_PASS > /home/metauser/.kasmpasswd
-    chmod 600 /home/metauser/.kasmpasswd
+    #kasmvncpasswd -f <<< $AUTH_PASS > /home/metauser/.kasmpasswd    
+    #chmod 600 /home/metauser/.kasmpasswd
+    
+    echo -e "$AUTH_PASS\n$AUTH_PASS\n" | kasmvncpasswd -u metauser
+    
     export VNC_AUTH=True
 
 

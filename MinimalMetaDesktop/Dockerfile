@@ -53,17 +53,21 @@ RUN apt-get install xvfb xterm  -y
 #            && tar -zxvf tigervnc-1.8.0.x86_64.tar.gz \
 #            && mv tigervnc-1.8.0.x86_64 tigervnc
 
-# Supervisord configuration
-COPY files/supervisord_kasm.conf /etc/supervisor/conf.d/
-COPY files/run_kasm.sh /etc/supervisor/conf.d/
-RUN chmod 755 /etc/supervisor/conf.d/run_kasm.sh
 
 # Kasm VNC (modded by gtaffoni to use a socket named by an env var)
-COPY files/kasmvnc-Linux-x86_64-0.9.tar.gz /tmp
-RUN sudo tar xz --strip 1 -C / -f /tmp/kasmvnc-Linux-x86_64-0.9.tar.gz && rm /tmp/kasmvnc-Linux-x86_64-0.9.tar.gz
-RUN mkdir /usr/local/share/kasmvnc/certs
-RUN chown metauser:metauser /usr/local/share/kasmvnc/certs
-COPY files/index.html /usr/local/share/kasmvnc/www/
+#COPY files/kasmvnc-Linux-x86_64-0.9.tar.gz /tmp
+#RUN sudo tar xz --strip 1 -C / -f /tmp/kasmvnc-Linux-x86_64-0.9.tar.gz && rm /tmp/kasmvnc-Linux-x86_64-0.9.tar.gz
+#RUN mkdir /usr/local/share/kasmvnc/certs
+#RUN chown metauser:metauser /usr/local/share/kasmvnc/certs
+#COPY files/index.html /usr/local/share/kasmvnc/www/
+RUN apt-get install ssl-cert -y
+RUN wget https://github.com/kasmtech/KasmVNC/releases/download/v0.9.2-beta/kasmvncserver_ubuntu_bionic_0.9.2_amd64.deb
+
+# see https://github.com/kasmtech/workspaces-core-images/blob/develop/src/ubuntu/install/kasm_vnc/install_kasm_vnc.sh
+#RUN wget https://kasmweb-build-artifacts.s3.amazonaws.com/kasmvnc/159d7527955f131e096cf1602b7f9f66cc5d66cb/kasmvncserver_bionic_0.9.3_master_159d75_amd64.deb
+
+RUN dpkg -i kasmvncserver_*.deb
+
 
 # Other utilities
 RUN apt-get install -y net-tools
@@ -92,6 +96,12 @@ COPY files/background.jpg /usr/share/images/fluxbox/background.jpg
 # Give write access to anyone to the home folder so the entrypoint will be able
 # to copy over the /home/matauser_vanilla into /home/metauser (for Singularity)
 RUN chmod 777 /home
+
+
+# Supervisord configuration
+COPY files/supervisord_kasm.conf /etc/supervisor/conf.d/
+COPY files/run_kasm.sh /etc/supervisor/conf.d/
+RUN chmod 755 /etc/supervisor/conf.d/run_kasm.sh
 
 
 #----------------------

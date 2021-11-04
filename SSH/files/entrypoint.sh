@@ -25,6 +25,9 @@ ChallengeResponseAuthentication no
 UsePAM yes
 Subsystem   sftp    /usr/lib/ssh/sftp-server
 PidFile ${HOME}/custom_ssh/sshd.pid
+X11Forwarding yes
+X11DisplayOffset 10
+X11UseLocalhost no
 EOF
 
 # Run

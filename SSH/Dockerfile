@@ -18,7 +18,7 @@ ENV DEFAULT_ENTRYPOINT_COMMAND="/entrypoint.sh"
 # Fix home permissions
 RUN chmod 777 /home
 
-# Set user (mainly for Singularity)
+# Set user
 USER metauser
 
 # Set container name

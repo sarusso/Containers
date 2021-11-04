@@ -11,9 +11,9 @@ RUN apt-get install openssh-server  -y
 RUN echo "metauser:metapass" | chpasswd
 
 # Set entrypoint command
-COPY files/entrypoint.sh /entrypoint.sh
-RUN chmod 755 /entrypoint.sh
-ENV DEFAULT_ENTRYPOINT_COMMAND="/entrypoint.sh"
+COPY files/entrypoint.sh /usr/bin/entrypoint.sh
+RUN chmod 755 /usr/bin/entrypoint.sh
+ENV DEFAULT_ENTRYPOINT_COMMAND="/usr/bin/entrypoint.sh"
 
 # Fix home permissions
 RUN chmod 777 /home
@@ -22,7 +22,7 @@ RUN chmod 777 /home
 USER metauser
 
 # Set container name
-ENV CONTAINER_NAME='SSH'
+ENV CONTAINER_NAME='ssh'
 
 
 

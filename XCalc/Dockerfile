@@ -14,7 +14,7 @@ RUN chmod 777 /home
 USER metauser
 
 # Set container name
-ENV CONTAINER_NAME='XCalc'
+ENV CONTAINER_NAME='xcalc'
 
 
 

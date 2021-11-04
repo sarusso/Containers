@@ -55,13 +55,13 @@ RUN chmod 755 /opt/tigervnc/xstartup
 RUN chmod 777 /home
 
 # Set entrypoint command
-ENV DEFAULT_ENTRYPOINT_COMMAND="supervisord -c /etc/supervisor/supervisord.conf"
+ENV DEFAULT_ENTRYPOINT_COMMAND="supervisord"
 
 # Set user
 USER metauser
 
 # Set container name
-ENV CONTAINER_NAME='X11Web'
+ENV CONTAINER_NAME='x11web'
 
 
 

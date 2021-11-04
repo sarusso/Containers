@@ -44,9 +44,9 @@ RUN mv /home/metauser /metauser_home_vanilla
 ENV CONTAINER_NAME='base'
 
 # Entrypoint
-COPY files/base_entrypoint.sh /
-RUN chmod 755 /base_entrypoint.sh
-ENTRYPOINT ["/base_entrypoint.sh"]
+COPY files/base_entrypoint.sh /usr/bin/base_entrypoint.sh
+RUN chmod 755 /usr/bin/base_entrypoint.sh
+ENTRYPOINT ["/usr/bin/base_entrypoint.sh"]
 ENV DEFAULT_ENTRYPOINT_COMMAND="/bin/bash"
 
 # Allow to move the /home_vanilla folder in /home

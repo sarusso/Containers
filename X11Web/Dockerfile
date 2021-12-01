@@ -8,7 +8,8 @@ USER root
 # Supervisord
 #------------------------
 
-# In this container we need to use supervisord as we have two servoces (VNC and noVNC)
+# In this container we need to use supervisord as we have two services (VNC and noVNC)
+RUN apt-get install supervisor -y
 
 # Supervisord conf
 COPY files/supervisord.conf /etc/supervisor/

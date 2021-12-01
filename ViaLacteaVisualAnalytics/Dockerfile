@@ -1,4 +1,4 @@
-FROM basicmetadesktop
+FROM basicdesktop
 
 USER root
 RUN apt-get update

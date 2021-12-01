@@ -12,7 +12,7 @@ RUN apt-get install net-tools dbus-x11 -y
 #----------------------
 
 RUN apt-get update
-RUN apt-get install xfce4 xfce4-terminal mousepad ristretto tumbler firefox -y
+RUN apt-get install xfce4 xfce4-terminal mousepad ristretto tumbler firefox gnome-flashback -y
 
 
 #----------------------
@@ -74,8 +74,10 @@ RUN chmod 755 /bin/runshell.sh
 # Fix home permissions
 RUN chmod 777 /home
 
-# Set entrypoint command
-ENV X11_ENTRYPOINT_COMMAND=":"
+# X environment startup
+RUN mkdir -p /metauser_home_vanilla/.vnc
+COPY files/xstartup /metauser_home_vanilla/.vnc
+RUN chmod 755 /metauser_home_vanilla/.vnc/xstartup
 
 # Set user
 USER metauser

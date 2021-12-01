@@ -1,4 +1,4 @@
-FROM ubuntu:18.04
+FROM ubuntu:20.04
 MAINTAINER Stefano Alberto Russo <stefano.russo@inaf.it>
 
 #----------------------
@@ -12,7 +12,7 @@ ENV DEBIAN_FRONTEND noninteractive
 RUN apt-get update
 
 # Utilities
-RUN apt-get install -y nano telnet unzip wget git-core
+RUN apt-get install -y nano telnet unzip wget git-core sudo
 
 # Change APT user to allow some container runtimes properly work (i.e. Podman)
 RUN groupadd -g 600 _apt
@@ -30,9 +30,6 @@ RUN useradd metauser -d /home/metauser -u 1000 -g 1000 -m -s /bin/bash
 
 # Add metuaser user to sudoers
 RUN adduser metauser sudo
-
-# Install suodo
-RUN apt-get install sudo -y
 
 # No pass sudo (for everyone, actually)
 COPY files/sudoers /etc/sudoers

@@ -1,5 +1,5 @@
 #!/bin/bash
-cd base && ./build.sh && cd ..
+cd Base && ./build.sh && cd ..
 cd SSH && ./build.sh && cd ..
 cd XCalc && ./build.sh && cd ..
 cd X11web && ./build.sh && cd ..

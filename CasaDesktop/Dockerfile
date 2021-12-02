@@ -1,4 +1,4 @@
-FROM sarusso/basicmetadesktop:v0.2.0
+FROM basicdesktop
 MAINTAINER Stefano Alberto Russo <stefano.russo@gmail.com>
 
 # Switch to root user

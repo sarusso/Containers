@@ -31,11 +31,11 @@ All the containers support changing the default port using the `BASE_PORT` envir
 
 You can eithe directly run the containers, e.g.:
 
-    docker run -p8590:8590 git.ia2.inaf.it:5050/exact/swc/basicdesktop:v0.3.0
+    docker run -p8590:8590 registry.ict.inaf.it/exact/swc/basicdesktop:v0.3.0
  
  or use tham as base containers for your own ones:
  
-    FROM git.ia2.inaf.it:5050/exact/swc/basicdesktop:v0.3.0
+    FROM registry.ict.inaf.it/exact/swc/basicdesktop:v0.3.0
  
  
 ### Supported engines

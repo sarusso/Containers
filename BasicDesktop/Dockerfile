@@ -1,4 +1,4 @@
-FROM minimaldesktop
+FROM --platform=linux/amd64 minimaldesktop
 MAINTAINER Stefano Alberto Russo <stefano.russo@inaf.it>
 
 # Switch to root

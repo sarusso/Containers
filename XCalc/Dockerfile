@@ -1,4 +1,4 @@
-FROM ssh
+FROM --platform=linux/amd64 ssh
 MAINTAINER Stefano Alberto Russo <stefano.russo@inaf.it>
 
 # Switch to root

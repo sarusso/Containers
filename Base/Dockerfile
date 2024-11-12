@@ -1,4 +1,4 @@
-FROM ubuntu:20.04
+FROM --platform=linux/amd64 ubuntu:20.04
 MAINTAINER Stefano Alberto Russo <stefano.russo@inaf.it>
 
 #----------------------

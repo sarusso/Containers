@@ -1,4 +1,4 @@
-FROM base
+FROM --platform=linux/amd64 base
 MAINTAINER Stefano Alberto Russo <stefano.russo@inaf.it>
 
 # Switch to root

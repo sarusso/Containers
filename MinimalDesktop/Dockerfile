@@ -1,4 +1,4 @@
-FROM x11web
+FROM --platform=linux/amd64 x11web
 MAINTAINER Stefano Alberto Russo <stefano.russo@inaf.it>
 
 # Switch to root

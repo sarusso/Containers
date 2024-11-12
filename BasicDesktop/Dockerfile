@@ -49,9 +49,12 @@ COPY files/home_metauser_.config /metauser_home_vanilla/.config
 #COPY data/desktop-cf881dd7/metauser_home_vanilla/.config /metauser_home_vanilla/.config
 RUN chown -R metauser:metauser /metauser_home_vanilla/.config
 
-# Disable screensaver
+# Disable the X screensaver
 COPY files/dot_xscreensaver /metauser_home_vanilla/.xscreensaver
 RUN chown metauser:metauser /metauser_home_vanilla/.xscreensaver
+
+# Remove the screen locker package altogether
+RUN apt-get remove -y light-locker light-locker-settings
 
 # Disable logout dialog
 RUN chmod 000 /usr/bin/xfce4-session-logout

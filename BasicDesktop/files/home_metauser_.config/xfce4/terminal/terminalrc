@@ -17,7 +17,5 @@ MiscTabCloseMiddleClick=TRUE
 MiscTabPosition=GTK_POS_TOP
 MiscHighlightUrls=TRUE
 MiscScrollAlternateScreen=TRUE
-CustomCommand=/bin/runshell.sh
 DefaultWorkingDir=/metauser
-RunCustomCommand=TRUE
 

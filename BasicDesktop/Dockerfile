@@ -65,9 +65,8 @@ RUN mkdir /metauser_home_vanilla/Downloads && chown metauser:metauser /metauser_
 # Extra SW
 #RUN apt-get install libreoffice gimp -y
 
-# Shell for terminal
-COPY files/runshell.sh /bin/
-RUN chmod 755 /bin/runshell.sh
+# Terminator alternative terminal
+RUN apt-get install terminator -y
 
 
 #------------------------
